@@ -13,6 +13,10 @@ directories:
 files:
   - '!**/.vscode/*'
   - '!src/*'
+  - '!test/**'
+  - '!test-results/**'
+  - '!patches/**'
+  - '!{playwright.config.ts,vitest.config.ts,tsconfig*.json}'
   - '!scripts/*'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
