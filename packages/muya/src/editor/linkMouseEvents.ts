@@ -38,6 +38,8 @@ import { getLinkInfo } from '../utils/getLinkInfo';
 // each entry by the actual tag the renderer emits.
 export const LINK_SELECTOR = [
     `span.${CLASS_NAMES.MU_LINK}`,
+    `span.${CLASS_NAMES.MU_LINK_IN_BRACKET}`,
+    `a.${CLASS_NAMES.MU_NO_TEXT_LINK}`,
     `a.${CLASS_NAMES.MU_REFERENCE_LINK}`,
     `a.${CLASS_NAMES.MU_RAW_HTML}`,
     `a.${CLASS_NAMES.MU_AUTO_LINK}`,
@@ -60,15 +62,15 @@ function findLinkWrapper(target: EventTarget | null): HTMLElement | null {
 // renderer makes the same OS distinction; emitting on either keeps muya
 // platform-agnostic and lets the host decide.
 function isModifierClick(event: Event): boolean {
-    return event instanceof MouseEvent && (event.metaKey || event.ctrlKey);
+    return event instanceof MouseEvent && event.button === 0 && (event.metaKey || event.ctrlKey);
 }
 
 function isPopoverTarget(wrapper: HTMLElement): boolean {
-    // Auto-detected links are follow-only (Cmd/Ctrl-click). The edit/unlink
-    // popover doesn't apply — there is no `[text](url)` source to rewrite, and
-    // the URL re-autolinks on the next render anyway.
+    // Only labels host editing tools. Bare URLs and visible destinations are follow-only.
     if (
-        wrapper.classList.contains(CLASS_NAMES.MU_AUTO_LINK)
+        wrapper.classList.contains(CLASS_NAMES.MU_LINK_IN_BRACKET)
+        || wrapper.classList.contains(CLASS_NAMES.MU_NO_TEXT_LINK)
+        || wrapper.classList.contains(CLASS_NAMES.MU_AUTO_LINK)
         || wrapper.classList.contains(CLASS_NAMES.MU_AUTO_LINK_EXTENSION)
     ) {
         return false;

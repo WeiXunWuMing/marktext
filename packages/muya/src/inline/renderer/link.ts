@@ -79,6 +79,7 @@ export default function link(
                     `a.${CLASS_NAMES.MU_NO_TEXT_LINK}.${CLASS_NAMES.MU_INLINE_RULE}`,
                     {
                         props: hyperlinkProps(token.href + encodeURI(token.backlash.second), token.title, '_blank'),
+                        dataset: sourceDataset(token),
                     },
                     [
                         ...hrefContent,
@@ -120,6 +121,8 @@ export default function link(
                     `span.${linkClassName}.${CLASS_NAMES.MU_REMOVE}`,
                     {
                         attrs: { spellcheck: 'false' },
+                        props: hyperlinkProps(token.href + encodeURI(token.backlash.second)),
+                        dataset: sourceDataset(token),
                     },
                     [
                         ...hrefContent,

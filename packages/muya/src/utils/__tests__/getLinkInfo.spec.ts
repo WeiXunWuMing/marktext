@@ -78,10 +78,7 @@ describe('getLinkInfo — guards', () => {
         expect(getLinkInfo(el)).toBeNull();
     });
 
-    it('returns null for the no-text-link variant (intentionally not a popover target)', () => {
-        // link.ts renders `[](url)` as <a class="mu-no-text-link"> with NO data-raw,
-        // because the URL is the visible text and clicking opens it natively. We
-        // exclude it from popover detection so we keep that behaviour.
+    it('returns null for an anchor without source metadata', () => {
         const el = makeEl('a', {}, { href: 'https://x.com' });
         expect(getLinkInfo(el)).toBeNull();
     });

@@ -148,8 +148,6 @@ describe('inline lexer — auto link (marktext c0853f64)', () => {
     });
 
     it('does not start an extension autolink inside a word', () => {
-        // The boundary guard requires the char before to be one of [* _~(]
-        // or the start of input. `xhttps://...` should not autolink.
         const types = topTypes('xhttps://example.com');
         expect(types, `tokens: ${JSON.stringify(types)}`).not.toContain('auto_link_extension');
     });

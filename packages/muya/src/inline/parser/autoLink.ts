@@ -1,6 +1,7 @@
 import { matchAt } from './matchAt';
 
-const AUTO_LINK_BOUNDARY = /[* _~(]/;
+// Pasted URLs in Chinese notes often follow a label or a line break without a space.
+const AUTO_LINK_BOUNDARY = /[\s*_~(:：，。；！？、（【“‘《「『\p{Script=Han}]/u;
 
 // GFM §6.9 (https://github.github.com/gfm/#autolinks-extension-): trim a
 // www/url autolink's extent to drop characters that are not part of the link.

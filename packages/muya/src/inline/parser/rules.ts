@@ -36,13 +36,22 @@ export const commonMarkRules = {
 
 export type CommonMarkRules = typeof commonMarkRules;
 
+// Stop at CJK sentence boundaries even when the next word has no leading space.
+const cjkPunctuation = '，。；！？、：（）【】“”‘’《》「」『』';
+const webLinkTail = String.raw`(?![\w-])[^\s<${cjkPunctuation}]*`;
+const emailLink = /([\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*)/.source;
+
 export const gfmRules = {
-    emoji: /^(:)([a-z_\d+-]+)\1/,
-    auto_link:
-    /^<(?:([a-z][a-z\d+.\-]{1,31}:[^ <>]*)|([\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*))>/i,
-    // (extended www autolink|extended url autolink|extended email autolink) the email regexp is the same as auto_link.
-    auto_link_extension:
-    /^(?:(www\.[a-z_-]+\.[a-z]{2,}(?![\w-])[^\s<]*)|((?:https?|ftp):\/\/(?:[a-z0-9\-._~]+\.[a-z]{2,}|[0-9.]+|localhost|\[[a-f0-9.:]+\])(?![\w-])[^\s<]*)|([\w.!#$%&'*+/=?^`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*))(?=[\s?!,:*~()<>]|\.(?![\w-])|$)/,
+    // A label followed by ":https://" is not an emoji shortcode.
+    emoji: /^(:)([a-z_\d+-]+)\1(?!\/\/)/,
+    auto_link: new RegExp(String.raw`^<(?:([a-z][a-z\d+.\-]{1,31}:[^ <>]*)|${emailLink})>`, 'i'),
+    // Capture order is shared with consumeAutoLinkExtension: www, URL, email.
+    auto_link_extension: new RegExp(
+        String.raw`^(?:(www\.[\w.-]+\.[a-z]{2,}${webLinkTail})`
+        + String.raw`|((?:https?|ftp)://(?:[\w.~-]+\.[a-z]{2,}|[0-9.]+|localhost|\[[a-f0-9.:]+\])${webLinkTail})`
+        + String.raw`|${emailLink})(?=[\s?!,:*~()<>${cjkPunctuation}]|\.(?![\w-])|$)`,
+        'i',
+    ),
 };
 
 export type GfmRules = typeof gfmRules;

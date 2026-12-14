@@ -68,6 +68,12 @@ describe('paragraph-final whitespace (#5995)', () => {
 describe('bare autolink recognition (#5996)', () => {
     it.each([
         ['Visit www.commonmark.org.', 'www.commonmark.org', 'www'],
+        ['网址：https://example.org/login?x=1&y=2，点击登录。', 'https://example.org/login?x=1&y=2', 'url'],
+        ['访问https://example.org/中文路径。', 'https://example.org/中文路径', 'url'],
+        ['本地服务:http://127.0.0.1:8080/admin', 'http://127.0.0.1:8080/admin', 'url'],
+        ['备用地址：\nhttps://example.org/second', 'https://example.org/second', 'url'],
+        ['（HTTPS://Example.ORG/a%20b）', 'HTTPS://Example.ORG/a%20b', 'url'],
+        ['【www.site123.example.org】', 'www.site123.example.org', 'www'],
         ['ftp://foo.bar.baz.', 'ftp://foo.bar.baz', 'url'],
         ['a.b-c_d@a.b.', 'a.b-c_d@a.b', 'email'],
         ['www.example.com/path).', 'www.example.com/path', 'www'],

@@ -134,9 +134,7 @@ export function scanDelimiterSpans(
         offset,
         options,
         allowAutolinks,
-        scanAutolinks:
-            allowAutolinks
-            && (src.includes('www.') || src.includes('http') || src.includes('ftp://') || src.includes('@')),
+        scanAutolinks: allowAutolinks && /www\.|http|ftp:\/\/|@/i.test(src),
     });
     return pairDelimiters(runs, offset);
 }
