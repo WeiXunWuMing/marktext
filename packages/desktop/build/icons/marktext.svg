@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>MarkText Plus</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="#fdfdfc" stroke="#bcbdbd" stroke-width="2"/>
+  <path fill="#191a1c" d="M23 34h25l18 40 17-40h22v4l-7 1v50l7 1v4H76v-4l7-1V49L63 95h-4L37 48v40l9 2v4H23v-4l8-2V40l-8-2z"/>
+</svg>

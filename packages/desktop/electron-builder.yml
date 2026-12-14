@@ -113,6 +113,7 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   perMachine: false
+  include: windows/plus.nsh
 mac:
   fileAssociations:
     - ext: md
