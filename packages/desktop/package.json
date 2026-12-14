@@ -1,7 +1,8 @@
 {
   "name": "marktext",
   "version": "0.24.0",
-  "description": "MarkText",
+  "productName": "MarkText Plus",
+  "description": "MarkText Plus",
   "main": "./out/main/index.js",
   "author": {
     "name": "Jocs",

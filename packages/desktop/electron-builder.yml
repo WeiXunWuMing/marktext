@@ -1,5 +1,12 @@
-appId: com.github.marktext.marktext
-productName: MarkText
+appId: com.github.weixunwuming.marktextplus
+productName: MarkText Plus
+extraMetadata:
+  name: marktext-plus
+  productName: MarkText Plus
+publish:
+  provider: github
+  owner: WeiXunWuMing
+  repo: marktext
 directories:
   buildResources: build
   output: ../../dist
@@ -32,6 +39,12 @@ files:
   - '!jsconfig.json'
   - '!docs/*'
 extraResources:
+  - from: ../../LICENSE
+    to: LICENSE-MarkText.txt
+  - from: build/THIRD-PARTY-LICENSES.txt
+    to: THIRD-PARTY-LICENSES.txt
+  - from: ../../docs/reading-sample.md
+    to: reading-sample.md
   - from: build/icons
     to: icons
     filter:
@@ -80,52 +93,15 @@ electronFuses:
 
 asarUnpack:
   - resources/**
-fileAssociations:
-  - ext: md
-    name: Markdown
-    description: Markdown document
-    mimeType: text/markdown
-    role: Editor
-    icon: icons/md.ico
-  - ext: markdown
-    name: Markdown
-    description: Markdown document
-    mimeType: text/markdown
-    role: Editor
-    icon: icons/md.ico
-  - ext: mmd
-    name: Markdown
-    description: Markdown document
-    mimeType: text/markdown
-    role: Editor
-    icon: icons/md.ico
-  - ext: mdown
-    name: Markdown
-    description: Markdown document
-    mimeType: text/markdown
-    role: Editor
-    icon: icons/md.ico
-  - ext: mdtxt
-    name: Markdown
-    description: Markdown document
-    mimeType: text/markdown
-    role: Editor
-    icon: icons/md.ico
-  - ext: mdtext
-    name: Markdown
-    description: Markdown document
-    mimeType: text/markdown
-    role: Editor
-    icon: icons/md.ico
 win:
-  executableName: marktext
-  artifactName: 'marktext-win-${arch}-${version}.${ext}'
+  executableName: MarkText Plus
+  artifactName: 'MarkText-Plus-win-${arch}-${version}.${ext}'
   target:
     - target: 'nsis'
     - target: 'zip'
   icon: static/icon.ico
 nsis:
-  artifactName: 'marktext-win-${arch}-${version}-setup.${ext}'
+  artifactName: 'MarkText-Plus-win-${arch}-${version}-setup.${ext}'
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: true
@@ -133,8 +109,44 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   perMachine: false
-  include: windows/installer.nsh
 mac:
+  fileAssociations:
+    - ext: md
+      name: Markdown
+      description: Markdown document
+      mimeType: text/markdown
+      role: Editor
+      icon: icons/md.ico
+    - ext: markdown
+      name: Markdown
+      description: Markdown document
+      mimeType: text/markdown
+      role: Editor
+      icon: icons/md.ico
+    - ext: mmd
+      name: Markdown
+      description: Markdown document
+      mimeType: text/markdown
+      role: Editor
+      icon: icons/md.ico
+    - ext: mdown
+      name: Markdown
+      description: Markdown document
+      mimeType: text/markdown
+      role: Editor
+      icon: icons/md.ico
+    - ext: mdtxt
+      name: Markdown
+      description: Markdown document
+      mimeType: text/markdown
+      role: Editor
+      icon: icons/md.ico
+    - ext: mdtext
+      name: Markdown
+      description: Markdown document
+      mimeType: text/markdown
+      role: Editor
+      icon: icons/md.ico
   artifactName: 'marktext-mac-${arch}-${version}.${ext}'
   entitlementsInherit: build/mac/entitlements.mac.plist
   extendInfo:

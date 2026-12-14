@@ -18,7 +18,7 @@
         class="title"
         @dblclick.stop="toggleMaxmizeOnMacOS"
       >
-        <span v-if="!filename">MarkText</span>
+        <span v-if="!filename">{{ APP_NAME }}</span>
         <span v-else>
           <span
             class="save-dot"
@@ -168,7 +168,7 @@ import { minimizePath, restorePath, maximizePath, closePath } from '../../assets
 import { PATH_SEPARATOR } from '../../config'
 import { isMac as isOsxPlatform } from '@/util'
 import { pathBreadcrumb } from './pathBreadcrumb'
-import { buildWindowTitle } from './windowTitle'
+import { APP_NAME, buildWindowTitle } from './windowTitle'
 import { useEditorStore } from '@/store/editor'
 import { useI18n } from 'vue-i18n'
 import { isDarkThemeId } from 'common/theme'

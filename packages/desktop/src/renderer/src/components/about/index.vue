@@ -14,7 +14,7 @@
       <el-row>
         <el-col :span="24">
           <h3 class="title">
-            {{ name }}
+            {{ APP_NAME }}
           </h3>
         </el-col>
         <el-col :span="24">
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { APP_NAME } from '../titleBar/windowTitle'
 import { useMainStore } from '@/store'
 import bus from '../../bus'
 import MarkTextLogo from '../../assets/images/logo.png'
@@ -49,7 +50,6 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-const name = 'MarkText'
 const copyright = t('about.copyright', { year: new Date().getFullYear() })
 const copyrightContributors = t('about.copyrightContributors')
 const showAboutDialog = ref(false)

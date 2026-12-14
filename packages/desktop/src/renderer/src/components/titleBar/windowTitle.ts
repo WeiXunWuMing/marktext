@@ -1,4 +1,4 @@
-const APP_NAME = 'MarkText'
+export const APP_NAME = 'MarkText Plus'
 
 // Linux/Windows window managers, taskbars and task switchers identify the
 // application from the trailing "- AppName" of the title. macOS already shows

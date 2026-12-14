@@ -1,3 +1,25 @@
+# MarkText Plus
+
+这是基于 [MarkText 0.24.0](https://github.com/marktext/marktext/releases/tag/v0.24.0) 的非官方分支。它保留原有 Markdown 文件格式，针对中文阅读、技术笔记和聊天内容粘贴调整了编辑器。[打开示例文档](docs/reading-sample.md) 即可试用两种排版。
+
+- **Claude Paper** 使用暖白背景、衬线标题和陶土色标记。**Codex Ink** 使用深灰背景、无衬线标题和薄荷色标记。名称仅表明视觉灵感，两款主题均在本地渲染。
+- 点击标题栏的月亮或太阳切换主题。首次启动按系统明暗选择初始主题，之后记住手动选择。要自动跟随系统，在偏好设置中开启「跟随系统外观」，标题栏切换按钮随之隐藏。
+- 两款主题都将代码语言和复制按钮放在代码上方。点击右上角图标复制纯代码，成功时显示对勾。
+- 普通粘贴优先使用剪贴板中的 Markdown。粘贴带有可识别复制按钮的 HTML 代码块时，会清理工具栏并保留语言、缩进和换行。仅有纯文本时，按原文处理。
+
+### Windows x64
+
+使用 Node.js 24、pnpm 10.33.4 和带 C++ 桌面开发工具的 Visual Studio 2022，在仓库根目录运行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:win:x64
+```
+
+安装包和 ZIP 均输出到 `dist/`。解压 ZIP 后运行 `MarkText Plus.exe`。此分支使用独立的应用标识和用户配置目录，Windows 安装程序不接管 Markdown 文件关联。原项目的说明和下载链接保留在下方，指向上游版本。
+
+---
+
 <p align="center"><img src="docs/assets/logo-small.png" alt="MarkText" width="100" height="100"></p>
 
 <h1 align="center">MarkText</h1>
