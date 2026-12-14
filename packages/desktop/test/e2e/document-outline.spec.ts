@@ -56,12 +56,12 @@ test('switching files refreshes the outline without replacing the file tree', as
   await expect(page.locator('.side-bar-toc .el-tree-node__label')).toHaveCount(45)
 })
 
-test('adding and removing the first heading preserves the pane and its empty state', async() => {
+test('the outline switches between paragraphs, headings and an empty document', async() => {
   const win = await app.browserWindow(page)
   await win.evaluate(window => window.webContents.send('mt::new-untitled-tab', true, 'Plain paragraph'))
   const outline = page.locator('.document-outline')
   await expect(outline).toHaveClass(/is-expanded/)
-  await expect(page.locator('.outline-empty')).toHaveText('No headings')
+  await expect(page.locator('.paragraph-jump .excerpt')).toHaveText('Plain paragraph')
   await expect(page.locator('.outline-bulk-toggle')).toBeHidden()
   const column = page.locator('.mu-container')
   const geometry = () => column.evaluate(el => {

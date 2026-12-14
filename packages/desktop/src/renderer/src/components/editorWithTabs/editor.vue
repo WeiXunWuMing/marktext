@@ -1245,6 +1245,13 @@ const scrollToHeader = (slug: unknown) => {
   revealAnchor(container, getTocHeadingScrollTop(container, heading))
 }
 
+const scrollToParagraph = (element: unknown): void => {
+  const container = getScrollContainer()
+  if (!container || sourceCode.value || !(element instanceof HTMLElement) || !container.contains(element)) return
+  editor.value?.revealElement(element)
+  revealAnchor(container, getTocHeadingScrollTop(container, element))
+}
+
 // Custom anchors are resolved separately from heading slugs.
 const scrollToAnchorElement = (element: unknown) => {
   if (element instanceof Element) {
@@ -1919,6 +1926,7 @@ onMounted(() => {
   bus.on('deleteParagraph', handleParagraph)
   bus.on('insertParagraph', handleInsertParagraph)
   bus.on('scroll-to-header', scrollToHeader)
+  bus.on('scroll-to-paragraph', scrollToParagraph)
   bus.on('scroll-to-anchor-element', scrollToAnchorElement)
   bus.on('screenshot-captured', handleScreenShot)
   bus.on('show-command-palette', handleModalOpening)
@@ -2092,6 +2100,7 @@ onBeforeUnmount(() => {
   bus.off('deleteParagraph', handleParagraph)
   bus.off('insertParagraph', handleInsertParagraph)
   bus.off('scroll-to-header', scrollToHeader)
+  bus.off('scroll-to-paragraph', scrollToParagraph)
   bus.off('scroll-to-anchor-element', scrollToAnchorElement)
   bus.off('screenshot-captured', handleScreenShot)
   bus.off('show-command-palette', handleModalOpening)

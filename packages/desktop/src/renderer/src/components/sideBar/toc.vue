@@ -34,13 +34,10 @@
         <!-- eslint-enable vue/no-v-html -->
       </template>
     </el-tree>
-    <p
+    <paragraph-outline
       v-else
-      class="outline-empty"
-      role="status"
-    >
-      {{ t('sideBar.toc.empty') }}
-    </p>
+      :visible="visible"
+    />
   </div>
 </template>
 
@@ -54,10 +51,9 @@ import { sanitize, TOC_DOMPURIFY_CONFIG } from '@/util/dompurify'
 import bus from '../../bus'
 import { storeToRefs } from 'pinia'
 import { ArrowRight } from '@element-plus/icons-vue'
-import { useI18n } from 'vue-i18n'
+import ParagraphOutline from './paragraphOutline.vue'
 import type { TreeInstance } from 'element-plus'
 
-const { t } = useI18n()
 const props = defineProps<{ visible?: boolean }>()
 
 const editorStore = useEditorStore()

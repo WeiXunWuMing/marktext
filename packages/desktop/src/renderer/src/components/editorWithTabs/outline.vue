@@ -59,16 +59,31 @@
       @mouseenter="enter"
       @mouseleave="leave"
     >
-      <span
+      <div
         v-if="docked"
         class="outline-title"
-        :title="t('sideBar.toc.title')"
-      >{{
-        t('sideBar.toc.title')
-      }}</span>
+      >
+        <button
+          type="button"
+          class="plain-button"
+          :aria-pressed="!showFiles"
+          @click="showFiles = false"
+        >
+          {{ t('sideBar.toc.title') }}
+        </button>
+        <button
+          v-if="editorStore.currentFile?.pathname"
+          type="button"
+          class="plain-button outline-files-tab"
+          :aria-pressed="showFiles"
+          @click="showFiles = true"
+        >
+          {{ t('sideBar.icons.files') }}
+        </button>
+      </div>
       <icon-tooltip :content="bulkLabel">
         <span
-          v-show="hasHeadings"
+          v-show="hasHeadings && !showFiles"
           class="outline-bulk-anchor"
         >
           <button
@@ -92,7 +107,9 @@
           </button>
         </span>
       </icon-tooltip>
+      <sibling-files v-if="showFiles" />
       <toc
+        v-else
         ref="tocRef"
         :visible="visible"
       />
@@ -125,6 +142,7 @@ import { useEditorStore } from '@/store/editor'
 import { useLayoutStore } from '@/store/layout'
 import { MIN_EDITOR_WIDTH } from '@/util/editorLayout'
 import Toc from '../sideBar/toc.vue'
+import SiblingFiles from '../sideBar/siblingFiles.vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import bus from '@/bus'
 
@@ -132,6 +150,10 @@ const { t } = useI18n()
 const layoutStore = useLayoutStore()
 const { showToc } = storeToRefs(layoutStore)
 const editorStore = useEditorStore()
+const showFiles = ref(false)
+watch([showToc, () => editorStore.currentFile?.pathname], ([docked, pathname]) => {
+  if (!docked || !pathname) showFiles.value = false
+})
 const hasHeadings = computed(() => editorStore.listToc.length > 0)
 const outlineRef = ref<HTMLElement | null>(null)
 const toggleRef = ref<HTMLButtonElement | null>(null)
@@ -259,11 +281,13 @@ onBeforeUnmount(() => {
   inset: auto;
   flex: 0 0 var(--outline-width);
   width: var(--outline-width);
-  border-right: 1px solid var(--itemBgColor);
+  --outline-bg: color-mix(in srgb, var(--sideBarBgColor) 65%, var(--editorBgColor));
+  background: var(--outline-bg);
+  border-right: 1px solid var(--panel-divider);
 }
 .document-outline.is-expanded.is-right {
   border-right: 0;
-  border-left: 1px solid var(--itemBgColor);
+  border-left: 1px solid var(--panel-divider);
 }
 .outline-toggle-anchor {
   display: block;
@@ -299,38 +323,55 @@ onBeforeUnmount(() => {
   position: absolute;
   top: 0;
   left: 48px;
-  right: 48px;
+  right: 40px;
   height: 32px;
-  line-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
   font-size: 13px;
-  white-space: nowrap;
+}
+.outline-title button {
+  display: block;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: var(--editorColor50);
+}
+.outline-title button:hover {
+  background: var(--sideBarItemHoverBgColor);
+}
+.outline-title button[aria-pressed="true"] {
+  background: var(--editorColor04);
+  color: var(--sideBarTitleColor);
+  font-weight: 600;
 }
 .outline-resizer {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset: 0 -1px 0 auto;
   z-index: 2;
   box-sizing: border-box;
-  width: 3px;
+  width: 6px;
   cursor: col-resize;
   pointer-events: auto;
   touch-action: none;
   -webkit-app-region: no-drag;
 }
 .is-right .outline-resizer {
-  inset: 0 auto 0 0;
+  inset: 0 auto 0 -1px;
 }
 .outline-resizer:hover,
 .outline-resizer:focus-visible,
 .is-resizing .outline-resizer {
-  border-right: 2px solid var(--iconColor);
+  border-right: 2px solid var(--themeColor);
 }
 .is-right .outline-resizer:hover,
 .is-right .outline-resizer:focus-visible,
 .is-right.is-resizing .outline-resizer {
   border-right: 0;
-  border-left: 2px solid var(--iconColor);
+  border-left: 2px solid var(--themeColor);
 }
 .outline-bulk-anchor {
   position: absolute;
@@ -387,6 +428,7 @@ onBeforeUnmount(() => {
 }
 .is-expanded .outline-body {
   width: 100%;
+  background: transparent;
   border-radius: 0;
 }
 .is-right .outline-body {

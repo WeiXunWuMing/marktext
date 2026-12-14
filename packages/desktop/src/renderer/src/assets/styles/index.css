@@ -1,5 +1,6 @@
 :root {
   --titleBarHeight: 32px;
+  --panel-divider: color-mix(in srgb, var(--editorColor) 24%, var(--editorBgColor));
   --editorAreaWidth: 750px;
 
   --themeColor: rgba(33, 181, 111, 1);
