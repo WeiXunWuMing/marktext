@@ -703,6 +703,16 @@ export function pasteSelection(
     const text = rawText ?? event.clipboardData.getData('text/plain');
     const html = rawHtml ?? event.clipboardData.getData('text/html');
     const imageFile = getClipboardImageFile(event.clipboardData);
+    const target = clipboard.selection.getTextSelection()?.anchor.block;
+    const preferMarkdown = rawText == null && rawHtml == null && !imageFile
+        && clipboard.pasteType === PasteType.NORMAL && !clipboard.selection.image
+        && target && !['codeblock.content', 'language-input', 'table.cell.content'].includes(target.blockName)
+        && event.clipboardData.types?.includes('text/markdown');
+    if (preferMarkdown) {
+        const markdown = event.clipboardData.getData('text/markdown');
+        if (markdown.trim())
+            return applyPaste(clipboard, { text: markdown, html: '', imageFile, pasteType: PasteType.NORMAL });
+    }
 
     return applyPaste(clipboard, { text, html, imageFile, pasteType: clipboard.pasteType, internalImage: readClipboardImage(html, text) });
 }

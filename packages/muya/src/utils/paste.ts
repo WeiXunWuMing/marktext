@@ -1,4 +1,5 @@
 import type { IMuyaOptions } from '../types';
+import { languages } from 'prismjs/components.js';
 import { PasteType } from '../clipboard/types';
 import { IMAGE_EXT_REG, PARAGRAPH_TYPES, PREVIEW_DOMPURIFY_CONFIG } from '../config';
 import { sanitize } from '../utils';
@@ -88,6 +89,66 @@ export async function getPageTitle(url: string, fetchLinkHtml?: IMuyaOptions['fe
     }
 }
 
+const COPY_LABEL = /^(?:copy(?: code| to clipboard)?|copied!?|复制(?:代码|到剪贴板)?|已复制|複製(?:程式碼)?)$/i;
+
+function isCopyButton(element: Element): boolean {
+    return [element.textContent, element.getAttribute('aria-label'), element.getAttribute('title')]
+        .some(label => label && COPY_LABEL.test(label.trim()));
+}
+
+function codeToolbar(pre: Element, code: Element): Element | null {
+    const buttons = 'button, [role="button"]';
+    const inside = Array.from(pre.querySelectorAll(buttons)).some(el => !code.contains(el) && isCopyButton(el));
+    if (inside)
+        return pre;
+
+    const previous = pre.previousElementSibling;
+    if (!previous?.matches('div, header, figcaption') || pre.textContent?.trim() !== code.textContent?.trim())
+        return null;
+
+    return Array.from(previous.querySelectorAll(buttons)).some(isCopyButton) ? previous : null;
+}
+
+function isLanguageLabel(label: string): boolean {
+    if (['', 'text', 'plaintext', 'c++', 'c#', 'sh'].includes(label))
+        return true;
+
+    return Object.entries(languages).some(([name, lang]) =>
+        label === name || label === lang.alias || (Array.isArray(lang.alias) && lang.alias.includes(label)),
+    );
+}
+
+// Chat renderers often place the toolbar inside <pre>. Turndown expects
+// <code> as its first child, and otherwise imports the controls as prose.
+function normalizeChatCodeBlocks(root: HTMLElement): void {
+    for (const pre of root.querySelectorAll('pre')) {
+        const blocks = pre.querySelectorAll('code');
+        if (blocks.length !== 1)
+            continue;
+
+        const code = blocks[0];
+        const toolbar = codeToolbar(pre, code);
+        if (!toolbar || code.querySelector('div, p, table, img, button'))
+            continue;
+
+        const header = toolbar.cloneNode(true) as Element;
+        header.querySelectorAll('code, button, [role="button"]').forEach(el => el.remove());
+        const label = header.textContent?.trim().toLowerCase() ?? '';
+        const language = /(?:^|\s)language-([\w#+.-]+)/i.exec(`${code.className} ${pre.className}`)?.[1];
+        if (label !== language?.toLowerCase() && !isLanguageLabel(label))
+            continue;
+
+        const source = document.createElement('code');
+        if (language || label)
+            source.className = `language-${language || label}`;
+        code.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+        source.textContent = code.textContent;
+        pre.replaceChildren(source);
+        if (toolbar !== pre)
+            toolbar.remove();
+    }
+}
+
 export async function normalizePastedHTML(
     html: string,
     options: INormalizePastedHTMLOptions = {},
@@ -105,6 +166,7 @@ export async function normalizePastedHTML(
     ) as string;
     const tempWrapper = document.createElement('div');
     tempWrapper.innerHTML = sanitizedHtml;
+    normalizeChatCodeBlocks(tempWrapper);
 
     // Special process for turndown.js, needed for Number app on macOS.
     const tables = Array.from(tempWrapper.querySelectorAll('table'));
