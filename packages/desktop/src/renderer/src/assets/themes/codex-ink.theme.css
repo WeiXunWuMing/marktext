@@ -1,0 +1,26 @@
+:root {
+  --editorBgColor: #191b1f;
+  --editorColor: #d9dce1;
+  --headingColor: #f6f7f8;
+  --themeColor: #6edab8;
+  --sideBarTitleColor: var(--headingColor);
+  --sideBarBgColor: #141619;
+  --floatBgColor: #25282d;
+  --tableBorderColor: #3a3e45;
+  --codeBgColor: #292e34;
+  --codeBlockBgColor: #111316;
+  --codeBlockColor: #e4e8ee;
+  --blockquoteTextColor: #bdcfc9;
+  --reading-quote: #1c2a28;
+  --reading-head: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif;
+  --reading-keyword: #ff9d93;
+  --reading-function: #83c4ff;
+  --reading-string: #a3dec2;
+  --reading-number: #ffd08a;
+  --reading-comment: #9da6b3;
+  --reading-radius: 9px;
+  --buttonPrimaryFontColor: #10251e;
+  --notificationPrimaryColor: #10251e;
+  --maskColor: rgb(0 0 0 / 55%);
+  --deleteColor: #ff9289;
+}

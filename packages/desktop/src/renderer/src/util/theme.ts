@@ -6,6 +6,8 @@ import {
   railscastsThemes
 } from '../config'
 import {
+  claudePaper,
+  codexInk,
   dark,
   graphite,
   materialDark,
@@ -66,6 +68,12 @@ export const addThemeStyle = (theme: string): void => {
   }
 
   switch (theme) {
+    case 'claude-paper':
+      themeStyleEle.innerHTML = patchTheme(claudePaper())
+      break
+    case 'codex-ink':
+      themeStyleEle.innerHTML = patchTheme(codexInk())
+      break
     case 'light':
       themeStyleEle.innerHTML = patchTheme(
         ':root {\n  --link-color: var(--linkColor);\n  --blockquote-border-color: var(--blockquoteBorderColor);\n}'

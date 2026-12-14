@@ -1,3 +1,6 @@
+import claudePaperTheme from '../assets/themes/claude-paper.theme.css?inline'
+import codexInkTheme from '../assets/themes/codex-ink.theme.css?inline'
+import readingStyles from '../assets/themes/reading.css?inline'
 import darkTheme from '../assets/themes/dark.theme.css?inline'
 import graphiteTheme from '../assets/themes/graphite.theme.css?inline'
 import materialDarkTheme from '../assets/themes/material-dark.theme.css?inline'
@@ -64,6 +67,9 @@ import nightfoxPrismTheme from '../assets/themes/prismjs/nightfox.theme.css?inli
 import cyberdreamPrismTheme from '../assets/themes/prismjs/cyberdream.theme.css?inline'
 import graphitePrismTheme from '../assets/themes/prismjs/graphite.theme.css?inline'
 import ulyssesPrismTheme from '../assets/themes/prismjs/ulysses.theme.css?inline'
+
+export const claudePaper = (): string => claudePaperTheme + '\n' + readingStyles
+export const codexInk = (): string => codexInkTheme + '\n' + readingStyles
 
 export const dark = (): string => {
   return darkTheme + '\n' + darkPrismTheme

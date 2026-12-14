@@ -166,7 +166,7 @@ export const usePreferencesStore = defineStore('preferences', {
 
     editorFontFamily: 'Open Sans',
     fontSize: 16,
-    lineHeight: 1.6,
+    lineHeight: 1.8,
     codeFontSize: 14,
     codeFontFamily: 'DejaVu Sans Mono',
     codeBlockLineNumbers: false,
@@ -219,10 +219,10 @@ export const usePreferencesStore = defineStore('preferences', {
     mermaidDarkTheme: 'dark',
     plantumlServer: 'https://www.plantuml.com/plantuml',
 
-    theme: 'light',
-    followSystemTheme: true,
-    lightModeTheme: 'light',
-    darkModeTheme: 'dark',
+    theme: 'claude-paper',
+    followSystemTheme: false,
+    lightModeTheme: 'claude-paper',
+    darkModeTheme: 'codex-ink',
     customCss: '',
 
     spellcheckerEnabled: false,

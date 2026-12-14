@@ -533,6 +533,16 @@ const commands: CommandDescriptor[] = [
     id: 'window.change-theme',
     subcommands: [
       {
+        id: 'window.change-theme-claude-paper',
+        description: 'Claude Paper',
+        value: 'claude-paper'
+      },
+      {
+        id: 'window.change-theme-codex-ink',
+        description: 'Codex Ink',
+        value: 'codex-ink'
+      },
+      {
         id: 'window.change-theme-light',
         description: 'Cadmium Light',
         value: 'light'

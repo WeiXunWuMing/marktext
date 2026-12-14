@@ -256,7 +256,7 @@ const toSequenceTheme = (value: string): IMuyaOptions['sequenceTheme'] =>
 
 const defaultFontFamily = DEFAULT_EDITOR_FONT_FAMILY
 const resolveEditorFont = (family: string): string =>
-  family ? `${family}, ${defaultFontFamily}` : defaultFontFamily
+  `${family || 'Open Sans'}, var(--reading-fallback, ${defaultFontFamily})`
 const resolveCodeFont = (family: string): string =>
   family ? `${family}, ${DEFAULT_CODE_FONT_FAMILY}` : DEFAULT_CODE_FONT_FAMILY
 const selectionChange = ref<ISelectionChangePayload | null>(null)

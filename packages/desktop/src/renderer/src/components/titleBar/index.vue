@@ -60,6 +60,23 @@
         >
           <span class="text-center-vertical">&#9776;</span>
         </button>
+        <icon-tooltip
+          v-if="!preferencesStore.followSystemTheme"
+          :content="nextThemeLabel"
+        >
+          <button
+            type="button"
+            class="plain-button reading-theme-toggle title-no-drag"
+            :aria-label="nextThemeLabel"
+            @mousedown.prevent
+            @click.stop="switchReadingTheme"
+          >
+            <el-icon :size="16">
+              <Sunny v-if="darkTheme" />
+              <Moon v-else />
+            </el-icon>
+          </button>
+        </icon-tooltip>
         <document-statistics
           v-if="wordCount"
           :pathname="pathname"
@@ -154,7 +171,9 @@ import { pathBreadcrumb } from './pathBreadcrumb'
 import { buildWindowTitle } from './windowTitle'
 import { useEditorStore } from '@/store/editor'
 import { useI18n } from 'vue-i18n'
-import { ArrowRight } from '@element-plus/icons-vue'
+import { isDarkThemeId } from 'common/theme'
+import { themeLabel } from '@/prefComponents/theme/config'
+import { ArrowRight, Moon, Sunny } from '@element-plus/icons-vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import DocumentStatistics from './documentStatistics.vue'
 import type { FileWordCount } from '@shared/types/files'
@@ -182,6 +201,15 @@ const setReadingMode = (readOnly: boolean): void => {
   if (currentFile.value) void editorStore.SET_READ_ONLY(currentFile.value.id, readOnly)
 }
 const { t } = useI18n()
+
+const darkTheme = computed(() => isDarkThemeId(preferencesStore.theme))
+const nextTheme = computed(() => darkTheme.value ? 'claude-paper' : 'codex-ink')
+const nextThemeLabel = computed(() => t('commands.window.changeTheme') + ' · ' + themeLabel(nextTheme.value))
+const switchReadingTheme = (): void => {
+  window.electron.ipcRenderer.send('mt::set-user-preference', {
+    theme: nextTheme.value
+  })
+}
 
 const isOsx = isOsxPlatform
 const windowIconMinimize = minimizePath
@@ -389,6 +417,21 @@ div.title > span > .path > bdi > span {
   color: var(sideBarTitleColor);
 }
 
+.reading-theme-toggle {
+  flex: 0 0 26px;
+  height: 26px;
+  align-self: center;
+  border-radius: 6px;
+  color: var(--editorColor60);
+  transition: background-color 120ms, color 120ms;
+}
+.reading-theme-toggle:hover {
+  color: var(--themeColor);
+  background: var(--themeColor10);
+}
+.reading-theme-toggle:active {
+  background: var(--themeColor20);
+}
 .left-toolbar {
   padding: 0 10px;
   height: 100%;
@@ -398,6 +441,7 @@ div.title > span > .path > bdi > span {
   width: 190px;
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: 8px;
 }
 .right-toolbar {

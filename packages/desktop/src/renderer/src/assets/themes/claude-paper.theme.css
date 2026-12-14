@@ -1,0 +1,22 @@
+:root {
+  --editorBgColor: #faf9f5;
+  --editorColor: #37352f;
+  --headingColor: #26241f;
+  --themeColor: #ad482a;
+  --sideBarTitleColor: var(--headingColor);
+  --sideBarBgColor: #f1efe8;
+  --floatBgColor: #fffefa;
+  --tableBorderColor: #dedbd1;
+  --codeBgColor: #f1ece4;
+  --codeBlockBgColor: #f4f2ec;
+  --codeBlockColor: #322f29;
+  --blockquoteTextColor: #61564a;
+  --reading-quote: #f6efe7;
+  --reading-head: Georgia, 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif;
+  --reading-keyword: #94341d;
+  --reading-function: #30529b;
+  --reading-string: #20674b;
+  --reading-number: #85478c;
+  --reading-comment: #706c64;
+  --reading-radius: 12px;
+}
